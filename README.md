@@ -1,5 +1,7 @@
 # Options Market Alpha Research
 
+**Language:** English | [简体中文](README.zh-CN.md)
+
 **Independent research journal on options-market information and equity-return predictability.**
 
 This repository records an ongoing independent quantitative research project investigating whether information embedded in listed equity options contains useful information about subsequent U.S. equity returns.
