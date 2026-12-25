@@ -13,9 +13,7 @@
 
 ---
 
-## 1. Research objective / 研究目标
-
-**EN**
+## 1. Research objective
 
 The previous exploratory tests suggest that the conditional signal
 `if_else(ts_zscore(implied_volatility_mean_skew_30,60)>1, rank(-ts_delta(implied_volatility_mean_skew_30,20)), 0)`
@@ -26,7 +24,40 @@ The next step is not to optimize parameters by selecting the best historical res
 1. Does the extremeness threshold used to define a high-skew state change the signal's behavior?
 2. Does the horizon used to measure skew decline change the signal's behavior?
 
-**中文**
+## 2. Common experimental controls
+
+Keep the simulation configuration identical across each comparison. The prior research log records the visible universe as USA / TOP3000 and Delay 1. Confirm the remaining settings in BRAIN before running; do not assume an unrecorded dataset or neutralization setting.
+
+The field name must be used exactly as written below. Do not use the shorthand variable `skew`, which BRAIN previously reported as an unknown variable.
+
+For a fair comparison, change only the parameter specified in each experiment group. Record the selected result view (TRAIN / TEST / IS / OS) and keep aggregate metrics separate from the platform's IS Testing Status.
+
+### 3.1 Question and hypothesis
+
+Question: When the 60-day z-score of the skew field is unusually high, does the subsequent signal based on a decline in skew behave differently at different thresholds?
+
+Working hypothesis: A stricter threshold may isolate more unusual skew states, but it may also reduce the number of eligible observations. The relationship between threshold strictness and performance is unknown and must be tested.
+
+### 3.2 Variables held constant
+### 3.3 Expressions to test
+### 3.4 Result record
+### 4.1 Question and hypothesis
+
+Question: Conditional on the skew field having a 60-day z-score above 1, does measuring its decline over different horizons change the directional signal?
+
+Working hypothesis: A shorter horizon may capture faster repricing, while a longer horizon may capture a more persistent adjustment. Either may be noisy or ineffective; the data must decide.
+
+### 4.2 Variables held constant
+### 4.3 Expressions to test
+### 4.4 Result record
+## 5. Comparison and conclusion template
+## 6. Reporting checklist
+
+---
+
+# 中文版本
+
+## 研究目标
 
 前期探索实验中，以下条件信号值得继续检查：
 
@@ -39,17 +70,7 @@ The next step is not to optimize parameters by selecting the best historical res
 1. 用来定义“高偏斜状态”的异常程度门槛，是否会改变信号表现？
 2. 用来衡量偏斜下降的观察周期，是否会改变信号表现？
 
-## 2. Common experimental controls / 共同实验控制条件
-
-**EN**
-
-Keep the simulation configuration identical across each comparison. The prior research log records the visible universe as USA / TOP3000 and Delay 1. Confirm the remaining settings in BRAIN before running; do not assume an unrecorded dataset or neutralization setting.
-
-The field name must be used exactly as written below. Do not use the shorthand variable `skew`, which BRAIN previously reported as an unknown variable.
-
-For a fair comparison, change only the parameter specified in each experiment group. Record the selected result view (TRAIN / TEST / IS / OS) and keep aggregate metrics separate from the platform's IS Testing Status.
-
-**中文**
+## 共同实验控制条件
 
 每组对照实验都应保持模拟配置一致。此前研究记录中可确认的可见设置为 USA / TOP3000、Delay 1。运行前请在 BRAIN 中再次确认其他设置；不要自行假定此前没有明确记录的数据集或中性化设置。
 
@@ -62,28 +83,20 @@ For a fair comparison, change only the parameter specified in each experiment gr
 ## 3. Experiment A — Vary the high-skew threshold
 ## 实验 A——改变高偏斜状态的异常程度门槛
 
-### 3.1 Question and hypothesis / 研究问题与假设
-
-**EN**
-
-Question: When the 60-day z-score of the skew field is unusually high, does the subsequent signal based on a decline in skew behave differently at different thresholds?
-
-Working hypothesis: A stricter threshold may isolate more unusual skew states, but it may also reduce the number of eligible observations. The relationship between threshold strictness and performance is unknown and must be tested.
-
-**中文**
+### 研究问题与假设
 
 研究问题：当偏斜字段的 60 日 Z-score 处于较高水平时，采用不同异常门槛筛选样本，基于偏斜下降构建的后续信号是否会呈现不同表现？
 
 工作假设：更严格的门槛可能筛选出更异常的偏斜状态，但也可能减少符合条件的样本数量。门槛严格程度与策略表现之间的关系目前未知，需要通过实验验证。
 
-### 3.2 Variables held constant / 固定变量
+### 固定变量
 
 - Z-score lookback / Z-score 观察窗口：60 days / 60 日
 - Skew-change horizon / 偏斜变化周期：20 days / 20 日
 - Signal direction / 信号方向：negative skew change / 偏斜变化取负方向
 - Only the threshold changes / 仅改变异常门槛
 
-### 3.3 Expressions to test / 待测试表达式
+### 待测试表达式
 
 **A1 — Threshold 0.5 / 门槛 0.5**
 
@@ -125,7 +138,7 @@ if_else(
 )
 ```
 
-### 3.4 Result record / 实验结果记录
+### 实验结果记录
 
 Fill one block for each run. Leave it blank until the corresponding simulation is completed.
 
@@ -171,28 +184,20 @@ Fill one block for each run. Leave it blank until the corresponding simulation i
 ## 4. Experiment B — Vary the skew-change horizon
 ## 实验 B——改变偏斜变化的观察周期
 
-### 4.1 Question and hypothesis / 研究问题与假设
-
-**EN**
-
-Question: Conditional on the skew field having a 60-day z-score above 1, does measuring its decline over different horizons change the directional signal?
-
-Working hypothesis: A shorter horizon may capture faster repricing, while a longer horizon may capture a more persistent adjustment. Either may be noisy or ineffective; the data must decide.
-
-**中文**
+### 研究问题与假设
 
 研究问题：在偏斜字段的 60 日 Z-score 大于 1 的条件下，采用不同时间窗口衡量偏斜下降，是否会改变方向信号的表现？
 
 工作假设：较短周期可能捕捉更快速的风险重新定价，较长周期可能捕捉持续时间更长的调整。但两者都可能存在噪声或无效的情况，最终应由实验结果判断。
 
-### 4.2 Variables held constant / 固定变量
+### 固定变量
 
 - Z-score lookback / Z-score 观察窗口：60 days / 60 日
 - High-skew threshold / 高偏斜门槛：1.0
 - Signal direction / 信号方向：negative skew change / 偏斜变化取负方向
 - Only the change horizon changes / 仅改变偏斜变化周期
 
-### 4.3 Expressions to test / 待测试表达式
+### 待测试表达式
 
 **B1 — 5-day change / 5 日变化**
 
@@ -238,7 +243,7 @@ The 20-day version corresponds to the previously recorded S3 experiment. If its 
 
 20 日版本对应此前记录的 S3 实验。如果其模拟设置和所选结果区间完全一致，应引用已有 S3 记录，不要将其误记为一项全新的独立结果。只有在需要确保可比性时才重新运行。
 
-### 4.4 Result record / 实验结果记录
+### 实验结果记录
 
 | Metric / 指标 | B1: 5d | B2: 10d | B3: 20d (S3) | B4: 40d |
 |---|---|---|---|---|
@@ -272,7 +277,7 @@ The 20-day version corresponds to the previously recorded S3 experiment. If its 
 
 ---
 
-## 5. Comparison and conclusion template / 横向比较与结论模板
+## 横向比较与结论模板
 
 **Experiment A conclusion / 实验 A 结论**
 
@@ -295,7 +300,7 @@ The 20-day version corresponds to the previously recorded S3 experiment. If its 
 - EN: State whether the evidence supports the hypothesis, rejects it, or remains inconclusive. Distinguish exploratory aggregate performance from successful IS validation. Avoid causal claims.
 - 中文：说明现有证据是支持假设、否定假设，还是仍无法得出结论。必须区分探索性汇总表现与 IS 验证是否通过，不要将相关性或回测表现写成因果结论。
 
-## 6. Reporting checklist / 实验记录清单
+## 实验记录清单
 
 For every run, record / 每次运行均需记录：
 
