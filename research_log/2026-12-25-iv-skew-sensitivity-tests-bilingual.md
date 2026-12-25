@@ -242,9 +242,9 @@ The 20-day version corresponds to the previously recorded S3 experiment. If its 
 
 | Metric / 指标 | B1: 5d | B2: 10d | B3: 20d (S3) | B4: 40d |
 |---|---|---|---|---|
-| Alpha ID / Alpha 编号 |  |  | gJ? / verify S3 ID |  |
-| Run date / 运行日期 |  |  | 2026-12-25 (prior record; verify) |  |
-| Selected view / 结果区间 |  |  |  |  |
+| Alpha ID / Alpha 编号 |  |  | See S3 record; ID to be added / 见 S3 记录，编号待补 |  |
+| Run date / 运行日期 |  |  | Previously recorded; exact date to confirm / 此前已有记录，具体日期待核实 |  |
+| Selected view / 结果区间 |  |  | To verify / 待核实 |  |
 | Sharpe / 夏普 |  |  | 1.24 (recorded summary; view to verify) |  |
 | Returns / 收益率 |  |  | 5.00% (recorded summary; view to verify) |  |
 | Fitness / Fitness |  |  | 0.38 (recorded summary; view to verify) |  |
